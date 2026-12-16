@@ -1,0 +1,31 @@
+# `branchless-crossover-c17` — Empirical Class-C Branchless Crossover Curves (`ZND-09 v1.1`)
+
+Reproducible, zero-dependency ISO C17 microarchitecture benchmark accompanying **ZND-09 (`v1.1`, ACM/IEEE/USENIX empirical standard)**:
+> *Branchless vs. Branch-Predicted Code in ISO C17: Empirical Class-C Entropy Crossover Curves Across Modern x86-64 Predictors*  
+> Author: **R. Morbeck** (Merun Labs, Brasília, DF, Brazil · ORCID [`0009-0009-8291-4263`](https://orcid.org/0009-0009-8291-4263))
+
+## Companion Preprints (CC BY 4.0)
+- **English:** [`paper/ZND-09_Branchless_Crossover_Curves_C17_EN.pdf`](paper/ZND-09_Branchless_Crossover_Curves_C17_EN.pdf)
+- **Português (PT-BR):** [`paper/ZND-09_Curvas_Cruzamento_Branchless_C17_PT-BR.pdf`](paper/ZND-09_Curvas_Cruzamento_Branchless_C17_PT-BR.pdf)
+
+## Dual-Silicon Highlights (`N = 65,536`, ABBA `r = 15`)
+| Selectivity / Workload | AMD Zen 2 / MSVC 19.50 | Intel Arrow Lake / GCC 15.2 | Winner |
+|---|---:|---:|---|
+| `rand_p = 0%` | `0.659×` (`rIQR 1.42%`) | `0.509×` (`rIQR 2.01%`) | **Branchy** |
+| `rand_p = 25%` | `2.726×` (`rIQR 1.34%`) | `6.837×` (`rIQR 1.64%`) | **Branchless** |
+| **`rand_p = 50%` (Peak Entropy)** | **`4.802×`** (`rIQR 1.21%`) | **`9.789×`** (`rIQR 0.74%`) | **Branchless** |
+| `rand_p = 100%` | `0.816×` (`rIQR 1.38%`) | `0.746×` (`rIQR 0.52%`) | **Branchy** |
+| **`sorted_p = 50%` (Same Multiset)** | **`0.741×`** (`rIQR 4.45%`) | **`0.639×`** (`rIQR 1.96%`) | **Branchy (`15.3×` swing)** |
+| `ZigZag random 50%` | `0.864×` (`pminsd/pmaxsd`) | `0.657×` (`cmov=3`) | **Idiomatic `if/else`** |
+
+## Build & Reproduce
+```bash
+make all && make run && make disasm
+```
+```bat
+build_msvc.bat
+```
+
+## License & Methodology Note
+- Source code: **MIT License** ([`LICENSE`](LICENSE)). Preprints in `paper/`: **CC BY 4.0**.
+- *Methodology Note:* Drafting, scripting, and technical verification of this repository were AI-accelerated under human architectural direction and validated directly on bare-metal Windows and Linux hardware.
