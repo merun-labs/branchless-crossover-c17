@@ -1,5 +1,10 @@
 # `branchless-crossover-c17` — Empirical Class-C Branchless Crossover Curves (`ZND-09 v1.2`)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25341279.svg)](https://doi.org/10.5281/zenodo.25341279)
+[![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-00599C.svg)]()
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
+
 Reproducible, zero-dependency ISO C17 microarchitecture benchmark accompanying **ZND-09 (`v1.2.0`, ACM/USENIX artifact evaluation guidelines)**:
 > *Branchless vs. Branch-Predicted Code in ISO C17: Empirical Class-C Entropy Crossover Curves Across Modern x86-64 Predictors*  
 > Author: **R. Morbeck** (Merun Labs, Brasília, DF, Brazil · ORCID [`0009-0009-8291-4263`](https://orcid.org/0009-0009-8291-4263))
