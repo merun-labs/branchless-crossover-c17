@@ -1,6 +1,6 @@
 {
   "title": "branchless-crossover-c17: Empirical Class-C Branchless vs. Branch-Predicted Crossover Curves in ISO C17 (ZND-09)",
-  "description": "v1.1.0 (ACM/IEEE/USENIX empirical standard) zero-dependency ISO C17 artifact accompanying ZND-09. Maps the empirical Class-C conditional entropy crossover curve (p in {0,1,5,10,25,50,75,90,99,100}% random + sorted p=50% control) comparing branchy vs. branchless mask/CMOV filter accumulation and saturating ZigZag/clamp kernels across bare-metal AMD Zen 2 (Windows 11 / MSVC 19.50) and Intel Arrow Lake (Ubuntu 26.04.1 / GCC 15.2.0) with ABBA interleaving, rIQR<=5% gating, 95% bootstrap CIs (B=4000), exact Wilcoxon tests, and Cliff's Delta.",
+  "description": "v1.2.0 (ACM/IEEE/USENIX empirical standard) zero-dependency ISO C17 artifact accompanying ZND-09. Maps the empirical Class-C conditional entropy crossover curve (p in {0,1,5,10,25,50,75,90,99,100}% random + sorted p=50% control) comparing branchy vs. branchless mask/CMOV filter accumulation and saturating ZigZag/clamp kernels across bare-metal AMD Zen 2 (Windows 11 / MSVC 19.50) and Intel Arrow Lake (Ubuntu 26.04.1 / GCC 15.2.0) with ABBA interleaving, rIQR<=5% gating, 95% bootstrap CIs (B=4000), exact Wilcoxon tests, and Cliff's Delta.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -22,5 +22,5 @@
     "performance engineering"
   ],
   "language": "eng",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
