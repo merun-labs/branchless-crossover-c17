@@ -1,0 +1,15 @@
+BRANCHLESS_CROSSOVER v1.1 | pinned_core=2 | N=65536 | rounds=15
+FILTER rand_p=0%      | br=   8.94 us | bl=  17.69 us | speedup= 0.507x [ 0.505,  0.511] | rIQR= 1.74% | p=6.10e-05 | d=-1.00 | PASS
+FILTER rand_p=1%      | br=  15.85 us | bl=  17.59 us | speedup= 0.900x [ 0.893,  0.913] | rIQR= 2.11% | p=6.10e-05 | d=-1.00 | PASS
+FILTER rand_p=5%      | br=  34.89 us | bl=  17.97 us | speedup= 1.938x [ 1.927,  1.948] | rIQR= 1.14% | p=6.10e-05 | d=+1.00 | PASS
+FILTER rand_p=10%     | br=  55.10 us | bl=  17.75 us | speedup= 3.111x [ 3.020,  3.150] | rIQR= 3.76% | p=6.10e-05 | d=+1.00 | PASS
+FILTER rand_p=25%     | br= 122.37 us | bl=  17.60 us | speedup= 6.947x [ 6.790,  7.134] | rIQR= 4.47% | p=6.10e-05 | d=+1.00 | PASS
+FILTER rand_p=50%     | br= 171.37 us | bl=  17.61 us | speedup= 9.726x [ 9.693,  9.745] | rIQR= 0.43% | p=6.10e-05 | d=+1.00 | PASS
+FILTER rand_p=75%     | br= 103.02 us | bl=  18.60 us | speedup= 5.556x [ 5.542,  5.582] | rIQR= 0.85% | p=6.10e-05 | d=+1.00 | PASS
+FILTER rand_p=90%     | br=  53.47 us | bl=  19.43 us | speedup= 2.743x [ 2.673,  2.824] | rIQR= 5.73% | p=6.10e-05 | d=+1.00 | NOISY
+FILTER rand_p=99%     | br=  17.50 us | bl=  19.15 us | speedup= 0.913x [ 0.907,  0.918] | rIQR= 1.08% | p=6.10e-05 | d=-1.00 | PASS
+FILTER rand_p=100%    | br=  14.53 us | bl=  19.41 us | speedup= 0.750x [ 0.747,  0.751] | rIQR= 0.54% | p=6.10e-05 | d=-1.00 | PASS
+FILTER sorted_p=50%   | br=  12.53 us | bl=  19.39 us | speedup= 0.638x [ 0.634,  0.641] | rIQR= 1.71% | p=6.10e-05 | d=-1.00 | PASS
+ZIGZAG predictable    | br=  36.40 us | bl=  57.56 us | speedup= 0.643x [ 0.641,  0.655] | rIQR= 2.12% | p=6.10e-05 | d=-1.00 | PASS
+ZIGZAG random_50%     | br=  41.01 us | bl=  62.53 us | speedup= 0.655x [ 0.651,  0.660] | rIQR= 1.86% | p=6.10e-05 | d=-1.00 | PASS
+PARITY_ALL_OK | SINK=0x0000000000000000

@@ -199,25 +199,26 @@ NOINLINE uint64_t zigzag_clamp_branchless(const int32_t *in, uint32_t *out, size
     return h;
 }
 
+static int cmp_u32(const void *a, const void *b) {
+    uint32_t ua = *(const uint32_t *)a, ub = *(const uint32_t *)b;
+    return (ua > ub) - (ua < ub);
+}
+
 static void fill_prob(uint32_t pct_taken, int sorted_mode) {
     uint64_t st = 0x517cc1b727220a95ULL ^ ((uint64_t)pct_taken << 16);
-    uint32_t cutoff = (uint32_t)((pct_taken * 1000u) / 100u); /* threshold = 1000 - cutoff */
-    (void)cutoff;
     for (size_t i = 0; i < ARR_N; ++i) {
-        uint32_t r = (uint32_t)(splitmix64(&st) % 1000u);
-        g_u32[i] = r;
+        g_u32[i] = (uint32_t)(splitmix64(&st) % 1000u);
     }
     if (sorted_mode) {
-        /* Sort ascending so branch predictor sees at most 1 transition in 65,536 iterations */
-        size_t n_lo = (ARR_N * (100u - pct_taken)) / 100u;
-        for (size_t i = 0; i < ARR_N; ++i) g_u32[i] = (i < n_lo) ? 100u : 900u;
+        /* Sort the EXACT SAME multiset ascending: identical elements, sum, min/max, and output checksum,
+         * with at most 1 branch transition across all 65,536 iterations! */
+        qsort(g_u32, ARR_N, sizeof(uint32_t), cmp_u32);
     }
 }
 
 static void run_filter_case(const char *tag, uint32_t pct_taken, int sorted_mode) {
     fill_prob(pct_taken, sorted_mode);
     uint32_t thresh = (pct_taken == 0u) ? 1001u : (pct_taken == 100u ? 0u : (1000u - pct_taken * 10u));
-    if (sorted_mode) thresh = 500u;
 
     uint64_t pa = filter_sum_branchy(g_u32, ARR_N, thresh);
     uint64_t pb = filter_sum_branchless(g_u32, ARR_N, thresh);
