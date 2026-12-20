@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this artifact or protocol, please cite it as below."
 title: "branchless-crossover-c17: Empirical Class-C Branchless vs. Branch-Predicted Crossover Curves in ISO C17 (ZND-09)"
-version: "1.2.0"
+version: "1.3.0"
 doi: "10.5281/zenodo.25341279"
-date-released: "2026-12-17"
+date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/merun-labs/branchless-crossover-c17"
 authors:
